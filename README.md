@@ -1,5 +1,10 @@
 # Cloud Cost Comparison
 
+[![Go Version](https://img.shields.io/github/go-mod/go-version/rahmankhanjohn/cloud-cost-comparison)](https://github.com/rahmankhanjohn/cloud-cost-comparison)
+[![License](https://img.shields.io/github/license/rahmankhanjohn/cloud-cost-comparison)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/rahmankhanjohn/cloud-cost-comparison)](https://github.com/rahmankhanjohn/cloud-cost-comparison/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/rahmankhanjohn/cloud-cost-comparison/ci.yml)](https://github.com/rahmankhanjohn/cloud-cost-comparison/actions)
+
 A Go tool for comparing 36-month cloud costs across providers (AWS, GCP, Azure) with volume discounts, cash-flow phasing, and savings analysis.
 
 ## Why this exists
