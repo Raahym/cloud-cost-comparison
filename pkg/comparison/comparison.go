@@ -7,29 +7,29 @@ import (
 
 // CostModel defines the pricing model for a cloud service.
 type CostModel struct {
-	Provider           string
-	Service            string
-	Region             string
-	HourlyRate         float64 // USD per hour
-	MonthlyFee         float64 // USD per month fixed fee
-	DataTransferRate   float64 // USD per GB
-	StorageRate        float64 // USD per GB per month
-	DiscountTiers      []DiscountTier
+	Provider         string
+	Service          string
+	Region           string
+	HourlyRate       float64 // USD per hour
+	MonthlyFee       float64 // USD per month fixed fee
+	DataTransferRate float64 // USD per GB
+	StorageRate      float64 // USD per GB per month
+	DiscountTiers    []DiscountTier
 }
 
 // DiscountTier represents a volume discount tier.
 type DiscountTier struct {
-	MinUsage      float64 // Minimum monthly usage (hours or GB) to qualify
-	DiscountPct   float64 // Discount percentage (0-100)
+	MinUsage    float64 // Minimum monthly usage (hours or GB) to qualify
+	DiscountPct float64 // Discount percentage (0-100)
 }
 
 // Allocation represents a resource allocation for cost calculation.
 type Allocation struct {
-	Service          string
-	Region           string
-	HoursPerMonth    float64
-	DataTransferGB   float64
-	StorageGB        float64
+	Service        string
+	Region         string
+	HoursPerMonth  float64
+	DataTransferGB float64
+	StorageGB      float64
 }
 
 // Window represents a cost comparison time window.
@@ -52,11 +52,11 @@ type ComparisonResult struct {
 
 // CostBreakdown provides detailed cost components.
 type CostBreakdown struct {
-	ComputeCost     float64
-	StorageCost     float64
+	ComputeCost      float64
+	StorageCost      float64
 	DataTransferCost float64
-	FixedFeeCost    float64
-	Discounts       float64
+	FixedFeeCost     float64
+	Discounts        float64
 }
 
 // NewCostModel creates a new cost model with the given parameters.
@@ -75,7 +75,7 @@ func NewCostModel(provider, service, region string, hourlyRate, monthlyFee, data
 // AddDiscountTier adds a volume discount tier to the cost model.
 func (cm *CostModel) AddDiscountTier(minUsage, discountPct float64) {
 	cm.DiscountTiers = append(cm.DiscountTiers, DiscountTier{
-		MinUsage:   minUsage,
+		MinUsage:    minUsage,
 		DiscountPct: discountPct,
 	})
 }
@@ -105,11 +105,11 @@ func (cm *CostModel) CalculateMonthlyCost(alloc Allocation) (float64, CostBreakd
 	total := subtotal - discountAmount
 
 	breakdown := CostBreakdown{
-		ComputeCost:       computeCost,
-		StorageCost:       storageCost,
-		DataTransferCost:  dataTransferCost,
-		FixedFeeCost:      fixedFeeCost,
-		Discounts:         discountAmount,
+		ComputeCost:      computeCost,
+		StorageCost:      storageCost,
+		DataTransferCost: dataTransferCost,
+		FixedFeeCost:     fixedFeeCost,
+		Discounts:        discountAmount,
 	}
 
 	return total, breakdown
@@ -183,12 +183,12 @@ func SavingsAnalysis(results []ComparisonResult) []SavingsResult {
 		}
 
 		analysis = append(analysis, SavingsResult{
-			Provider:       r.Provider,
-			Region:         r.Region,
-			Total36MonthCost: r.Total36MonthCost,
-			SavingsVsCheapest: savings,
+			Provider:             r.Provider,
+			Region:               r.Region,
+			Total36MonthCost:     r.Total36MonthCost,
+			SavingsVsCheapest:    savings,
 			SavingsPctVsCheapest: savingsPct,
-			IsCheapest:     r.Provider == cheapest.Provider && r.Region == cheapest.Region,
+			IsCheapest:           r.Provider == cheapest.Provider && r.Region == cheapest.Region,
 		})
 	}
 
@@ -197,12 +197,12 @@ func SavingsAnalysis(results []ComparisonResult) []SavingsResult {
 
 // SavingsResult holds savings comparison for one provider.
 type SavingsResult struct {
-	Provider           string
-	Region             string
-	Total36MonthCost   float64
-	SavingsVsCheapest  float64
+	Provider             string
+	Region               string
+	Total36MonthCost     float64
+	SavingsVsCheapest    float64
 	SavingsPctVsCheapest float64
-	IsCheapest         bool
+	IsCheapest           bool
 }
 
 // FormatCurrency formats a float64 as USD currency.

@@ -47,10 +47,10 @@ func TestCalculateMonthlyCost(t *testing.T) {
 
 	cost, bd := cm.CalculateMonthlyCost(alloc)
 
-	expectedCompute := 0.10 * 730      // 73.0
-	expectedStorage := 0.025 * 500     // 12.5
-	expectedTransfer := 0.09 * 1000    // 90.0
-	expectedFixed := 50.0              // 50.0
+	expectedCompute := 0.10 * 730                                                            // 73.0
+	expectedStorage := 0.025 * 500                                                           // 12.5
+	expectedTransfer := 0.09 * 1000                                                          // 90.0
+	expectedFixed := 50.0                                                                    // 50.0
 	expectedSubtotal := expectedCompute + expectedStorage + expectedTransfer + expectedFixed // 225.5
 
 	if cost != expectedSubtotal {
@@ -84,8 +84,8 @@ func TestCalculateMonthlyCostWithDiscount(t *testing.T) {
 	cost, bd := cm.CalculateMonthlyCost(alloc)
 
 	subtotal := 0.10*730 + 0.025*500 + 0.09*1000 + 50.0 // 225.5
-	discount := subtotal * 0.10                           // 22.55
-	expected := subtotal - discount                        // 202.95
+	discount := subtotal * 0.10                         // 22.55
+	expected := subtotal - discount                     // 202.95
 
 	if cost != expected {
 		t.Errorf("expected cost %f, got %f", expected, cost)
