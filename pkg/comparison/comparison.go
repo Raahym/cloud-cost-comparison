@@ -130,6 +130,11 @@ func (cm *CostModel) getDiscountPct(usage float64) float64 {
 func CompareProviders(models []*CostModel, alloc Allocation, window Window) []ComparisonResult {
 	var results []ComparisonResult
 
+	// An inverted window would otherwise panic on make([]float64, negative).
+	if window.EndMonth < window.StartMonth {
+		return results
+	}
+
 	for _, model := range models {
 		monthlyCosts := make([]float64, window.EndMonth-window.StartMonth+1)
 		var totalCost float64

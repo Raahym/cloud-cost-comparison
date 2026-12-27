@@ -17,6 +17,15 @@ func main() {
 	endMonth := flag.Int("end", 36, "End month (1-36)")
 	flag.Parse()
 
+	if *startMonth < 1 || *endMonth > 36 {
+		fmt.Fprintf(os.Stderr, "start and end months must be within 1-36\n")
+		os.Exit(2)
+	}
+	if *endMonth < *startMonth {
+		fmt.Fprintf(os.Stderr, "end month (%d) must be >= start month (%d)\n", *endMonth, *startMonth)
+		os.Exit(2)
+	}
+
 	alloc := comparison.Allocation{
 		HoursPerMonth:  *hours,
 		DataTransferGB: *transferGB,
